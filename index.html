@@ -7,6 +7,12 @@
 function mount(lang,first){
  document.documentElement.dir=lang?'ltr':'rtl';document.documentElement.lang=lang?'en':'he'
  document.getElementById('controls').innerHTML=menus[lang]
+ const cite=document.createElement('a')
+ cite.href='https://doi.org/10.5281/zenodo.25454735'
+ cite.target='_blank';cite.rel='noopener noreferrer'
+ cite.textContent=lang?'Cite this lab · DOI 10.5281/zenodo.25454735':'לציטוט המעבדה · DOI 10.5281/zenodo.25454735'
+ cite.style.cssText='display:inline-block;font:12px Arial;color:#086762;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere;max-width:260px'
+ document.querySelector('#actions')?.appendChild(cite)
  
 const docs=all[lang]
 const tabs=[...document.querySelectorAll('#strip button')],frames=saved[lang],q=id=>document.getElementById(id)
