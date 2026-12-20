@@ -12,7 +12,12 @@ function mount(lang,first){
  cite.target='_blank';cite.rel='noopener noreferrer'
  cite.textContent=lang?'Cite this lab · DOI 10.5281/zenodo.25454735':'לציטוט המעבדה · DOI 10.5281/zenodo.25454735'
  cite.style.cssText='display:inline-block;font:12px Arial;color:#086762;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere;max-width:260px'
- document.querySelector('#actions')?.appendChild(cite)
+ if(window.matchMedia('(max-width:760px)').matches){
+  cite.style.cssText+=';display:block;width:100%;max-width:none;text-align:center;padding:4px 0 2px'
+  const bar=document.querySelector('#actions')?.closest('.bar')
+  if(bar){bar.appendChild(cite);bar.style.flexWrap='wrap';cite.style.flexBasis='100%'}
+  else document.querySelector('#actions')?.appendChild(cite)
+ }else document.querySelector('#actions')?.appendChild(cite)
  
 const docs=all[lang]
 const tabs=[...document.querySelectorAll('#strip button')],frames=saved[lang],q=id=>document.getElementById(id)
